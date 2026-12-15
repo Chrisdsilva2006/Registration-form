@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="form-box">
+    <h1>Student Registration Form</h1>
+    <p class="sub">Fill in your details and click Submit</p>
+
+    <form id="regForm" action="submit.php" method="POST" novalidate>
+
+      <div class="row">
+        <div class="field">
+          <label for="fname">First Name *</label>
+          <input type="text" id="fname" name="fname" placeholder="Chris">
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="lname">Last Name *</label>
+          <input type="text" id="lname" name="lname" placeholder="D'Silva">
+          <small class="error"></small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com">
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="phone">Phone *</label>
+          <input type="text" id="phone" name="phone" maxlength="10" placeholder="10-digit mobile number">
+          <small class="error"></small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="dob">Date of Birth *</label>
+          <input type="date" id="dob" name="dob">
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label>Gender *</label>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="Male"> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+          </div>
+          <small class="error" id="genderError"></small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="course">Course *</label>
+          <select id="course" name="course">
+            <option value="">-- Select Course --</option>
+            <option>B.E. Computer Science</option>
+            <option>B.E. Information Science</option>
+            <option>B.E. Electronics &amp; Communication</option>
+            <option>B.E. Mechanical</option>
+            <option>B.E. Civil</option>
+          </select>
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="semester">Semester *</label>
+          <select id="semester" name="semester">
+            <option value="">-- Select Semester --</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+          </select>
+          <small class="error"></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Skills (select any)</label>
+        <div class="check-group">
+          <label><input type="checkbox" name="skills[]" value="C"> C</label>
+          <label><input type="checkbox" name="skills[]" value="C++"> C++</label>
+          <label><input type="checkbox" name="skills[]" value="Java"> Java</label>
+          <label><input type="checkbox" name="skills[]" value="Python"> Python</label>
+          <label><input type="checkbox" name="skills[]" value="HTML/CSS"> HTML/CSS</label>
+          <label><input type="checkbox" name="skills[]" value="SQL"> SQL</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address">Address *</label>
+        <textarea id="address" name="address" rows="3" placeholder="Your full address"></textarea>
+        <small class="error"></small>
+      </div>
+
+      <div class="field terms">
+        <label><input type="checkbox" id="terms" name="terms"> I confirm the above details are correct *</label>
+        <small class="error" id="termsError"></small>
+      </div>
+
+      <div class="buttons">
+        <button type="submit" class="btn">Submit</button>
+        <button type="reset" class="btn btn-reset">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Render Blueprint - deploys the PHP registration form using the Dockerfile
+services:
+  - type: web
+    name: chris-registration-form
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true          # redeploy automatically on every git push
+    healthCheckPath: /index.html
+    envVars:
+      - key: PORT
+        value: 10000
